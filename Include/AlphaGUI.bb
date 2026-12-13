@@ -40,7 +40,7 @@ Dialect "secure"
 ;* Thank you Jeppe!                                                      *
 ;*************************************************************************
 
-Const alphafps#=0.1 ;0.05 ;50/1000
+Const alphafps#=0.2 ;0.05 ;50/1000
 
 Global alphacamera,alphacamerapivot
 
@@ -459,7 +459,7 @@ If f\gui=gui
 	n=f\asciilow+nn
 	
 	;f\char[n]=CreateMesh(alphacamerapivot)
-	f\char[n]=alphacreatesprite(alphacamerapivot)	
+	f\char[n]=alphacreatesprite(alphacamerapivot)
 		
 	b=CreateBrush()
 	BrushFX b,1
