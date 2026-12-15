@@ -5,31 +5,33 @@ Function editorupdatecamera%()
 
 	Local cam_speed#
 	cam_speed = 10.0 * (zoom / 1220.0)
-	DebugLog cam_speed
+	
+	Local cam_move_x#
+	Local cam_move_y#
+	cam_move_x = 0
+	cam_move_y = 0
+	
+	Local mouse_border# = 150
+	
+	If (KeyDown($CB)) cam_move_x = -1
+	If (KeyDown($CD)) cam_move_x =  1
+	If (KeyDown($D0)) cam_move_y = -1
+	If (KeyDown($C8)) cam_move_y =  1
+	
+	If (MouseX() < mouse_border) cam_move_x = cam_move_x - (1 - (MouseX() / mouse_border))
+	If (MouseY() < mouse_border) cam_move_y = cam_move_y - (1 - (MouseY() / mouse_border))
+	If (MouseX() > GraphicsWidth () - mouse_border - 1) cam_move_x = cam_move_x + ((MouseX() - GraphicsWidth () + mouse_border + 1) / mouse_border)
+	If (MouseY() > GraphicsHeight() - mouse_border - 1) cam_move_y = cam_move_y + ((MouseY() - GraphicsHeight() + mouse_border + 1) / mouse_border)
+	
+	TFormVector(cam_speed*cam_move_x, 0.0, -cam_speed*cam_move_y, editorcamerapivot, $00)
+	xpos = (xpos + TFormedX())
+	zpos = (zpos + TFormedZ())
 
-    If ((keydown($CB) Or (mousex() < $01)) <> 0) Then
-        TFormVector(-cam_speed, 0.0, 0.0, editorcamerapivot, $00)
-        xpos = (xpos + tformedx())
-        zpos = (zpos + TFormedZ())
-    EndIf
-    If ((keydown($CD) Or (mousex() > (graphicswidth() - $02))) <> 0) Then
-        TFormVector(cam_speed, 0.0, 0.0, editorcamerapivot, $00)
-        xpos = (xpos + tformedx())
-        zpos = (zpos + TFormedZ())
-    EndIf
-    If ((keydown($D0) Or (mousey() > (graphicsheight() - $02))) <> 0) Then
-        TFormVector(0.0, 0.0, -cam_speed, editorcamerapivot, $00)
-        xpos = (xpos + tformedx())
-        zpos = (zpos + TFormedZ())
-    EndIf
-    If ((keydown($C8) Or (mousey() < $01)) <> 0) Then
-        TFormVector(0.0, 0.0, cam_speed, editorcamerapivot, $00)
-        xpos = (xpos + tformedx())
-        zpos = (zpos + TFormedZ())
-    EndIf
-
-    If (0.0 > xpos) Then
+    If ((0.0 > xpos) And (Not ((510 > zpos) And (-514 < zpos)))) Then
         xpos = 0.0
+    EndIf
+    If (-512.0 > xpos) Then
+        xpos = -512.0
     EndIf
     If (0.0 > zpos) Then
         zpos = 0.0

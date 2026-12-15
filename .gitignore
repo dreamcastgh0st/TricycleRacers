@@ -4,3 +4,4 @@ Setup.ini
 
 # don't push built exes
 /*.exe
+*.bb_bak*
