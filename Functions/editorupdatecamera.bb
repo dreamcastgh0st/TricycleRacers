@@ -15,8 +15,8 @@ Function editorupdatecamera%()
 	
 	If (KeyDown($CB)) cam_move_x = -1
 	If (KeyDown($CD)) cam_move_x =  1
-	If (KeyDown($D0)) cam_move_y = -1
-	If (KeyDown($C8)) cam_move_y =  1
+	If (KeyDown($D0)) cam_move_y =  1
+	If (KeyDown($C8)) cam_move_y = -1
 	
 	If (MouseX() < mouse_border) cam_move_x = cam_move_x - (1 - (MouseX() / mouse_border))
 	If (MouseY() < mouse_border) cam_move_y = cam_move_y - (1 - (MouseY() / mouse_border))
@@ -27,11 +27,8 @@ Function editorupdatecamera%()
 	xpos = (xpos + TFormedX())
 	zpos = (zpos + TFormedZ())
 
-    If ((0.0 > xpos) And (Not ((510 > zpos) And (-514 < zpos)))) Then
+    If (0.0 > xpos) Then
         xpos = 0.0
-    EndIf
-    If (-512.0 > xpos) Then
-        xpos = -512.0
     EndIf
     If (0.0 > zpos) Then
         zpos = 0.0
