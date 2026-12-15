@@ -6,26 +6,53 @@ Type bezier
     Field py#[3]
     Field pz#[3]
     Field h%[3]
+    Field hl%[1]
     Field Field4.bezier
     Field Field5.bezier
     Field len#
 End Type
 
+Function updateline%(line%, cone%, ax#, ay#, az#, bx#, by#, bz#)
+    dx# = bx - ax
+    dy# = by - ay
+    dz# = bz - az
+    d# = Sqr(dx*dx + dy*dy + dz*dz)
+    d_flat# = Sqr(dx*dx + dz*dz)
+
+    phi# = ATan2(-dy, d_flat)
+    theta# = ATan2(-dx, dz)
+
+    positionentity(line, (ax + bx) / 2, (ay + by) / 2, (az + bz) / 2)
+    scaleentity(line, 2.0, d / 2, 2.0)
+    rotateentity(line, phi + 90, theta, 0)
+    rotateentity(cone, phi + 90, theta, 0)
+End Function
+
 Function bezieraddto%(arg0.bezier)
     For num = 0 To 3
         Select num
         Case 2,3 ; control handles
-            arg0\h[num] = createsphere()
-            EntityColor arg0\h[num], 255, 0, 0
-            scaleentity(arg0\h[num], 5.0, 5.0, 5.0, $00)
+            arg0\h[num] = createcone()
+            EntityColor arg0\h[num], 0, 0, 255
+            scaleentity(arg0\h[num], 4.0, 4.0, 4.0)
         Default ; anchor points
             arg0\h[num] = createcube()
-            EntityColor arg0\h[num], 0, 0, 255
-            scaleentity(arg0\h[num], 4.0, 4.0, 4.0, $00)
+            EntityColor arg0\h[num], 255, 0, 0
+            scaleentity(arg0\h[num], 4.0, 4.0, 4.0)
         End Select
-        positionentity(arg0\h[num], arg0\px[num], arg0\py[num], arg0\pz[num], $00)
-        entitypickmode(arg0\h[num], $02)
+        positionentity(arg0\h[num], arg0\px[num], arg0\py[num] + 2, arg0\pz[num])
+        entitypickmode(arg0\h[num], 2)
     Next
+
+    arg0\hl[0] = createcylinder()
+    EntityColor(arg0\hl[0], 0, 0, 255)
+
+    arg0\hl[1] = createcylinder()
+    EntityColor(arg0\hl[1], 0, 0, 255)
+
+    updateline(arg0\hl[0], arg0\h[2], arg0\px[0], arg0\py[0] + 2, arg0\pz[0], arg0\px[2], arg0\py[2] + 2, arg0\pz[2])
+    updateline(arg0\hl[1], arg0\h[3], arg0\px[1], arg0\py[1] + 2, arg0\pz[1], arg0\px[3], arg0\py[3] + 2, arg0\pz[3])
+
     arg0\len = bezierlength(arg0)
     Return $00
 End Function
@@ -59,6 +86,11 @@ Function bezierdelete%(arg0.bezier)
     For local0 = $00 To $03 Step $01
         If (arg0\h[local0] <> $00) Then
             freeentity(arg0\h[local0])
+        EndIf
+    Next
+    For local0 = 0 To 1
+        If arg0\hl[local0] <> 0 Then
+            FreeEntity(arg0\hl[local0])
         EndIf
     Next
     Delete arg0
@@ -203,10 +235,13 @@ Function bezierselect.bezier(arg0%, arg1%, arg2%)
         For local1 = $00 To $03 Step $01
             Select local1
             Case 2,3
-                EntityColor local0\h[local1], 255, 0, 0
-            Default
                 EntityColor local0\h[local1], 0, 0, 255
+            Default
+                EntityColor local0\h[local1], 255, 0, 0
             End Select
+        Next
+        For local1 = 0 To 1
+            EntityColor local0\hl[local1], 0, 0, 255
         Next
     Next
     local2 = camerapick(arg0, (Float arg1), (Float arg2))
@@ -214,7 +249,10 @@ Function bezierselect.bezier(arg0%, arg1%, arg2%)
         For local1 = $00 To $03 Step $01
             If (local2 = local0\h[local1]) Then
                 curbezierpoint = local1
-                entitycolor(local0\h[local1], 255.0, 255.0, 255.0)
+                entitycolor(local0\h[local1], 255, 255, 255)
+                If local1 > 1 Then
+                    entitycolor(local0\hl[local1-2], 255, 255, 255)
+                EndIf
                 Return local0
             EndIf
         Next
@@ -225,7 +263,9 @@ End Function
 Function bezierupdate%(arg0.bezier, arg1.bezier)
     Local local0%
     For local0 = $00 To $03 Step $01
-        positionentity(arg0\h[local0], arg0\px[local0], arg0\py[local0], arg0\pz[local0], $00)
+        positionentity(arg0\h[local0], arg0\px[local0], arg0\py[local0] + 2, arg0\pz[local0], $00)
     Next
+    updateline(arg0\hl[0], arg0\h[2], arg0\px[0], arg0\py[0] + 2, arg0\pz[0], arg0\px[2], arg0\py[2] + 2, arg0\pz[2])
+    updateline(arg0\hl[1], arg0\h[3], arg0\px[1], arg0\py[1] + 2, arg0\pz[1], arg0\px[3], arg0\py[3] + 2, arg0\pz[3])
     Return $00
 End Function

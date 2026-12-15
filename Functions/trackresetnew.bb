@@ -22,6 +22,9 @@ Function trackresetnew%()
     For local1 = $00 To $03 Step $01
         hideentity(curbezier\h[local1])
     Next
+    For local1 = 0 To 1
+        hideentity(curbezier\hl[local1])
+    Next
     tracknew($00, $00, 30.0, 2.5, 4.0, $FFFFFFFF, $0A)
     objectupdate()
     trackupdate()

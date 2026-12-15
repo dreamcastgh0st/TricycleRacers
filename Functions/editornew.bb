@@ -170,6 +170,9 @@ Function editornew%()
                                     For local25 = $00 To $03 Step $01
                                         ShowEntity(local24\h[local25])
                                     Next
+                                    For local25 = 0 To 1
+                                        ShowEntity(local24\hl[local25])
+                                    Next
                                 Next
                                 tracklighttype = $FFFFFFFF
                                 trackupdate()
@@ -186,6 +189,9 @@ Function editornew%()
                             For local24 = Each bezier
                                 For local25 = $00 To $03 Step $01
                                     HideEntity(local24\h[local25])
+                                Next
+                                For local25 = 0 To 1
+                                    HideEntity(local24\hl[local25])
                                 Next
                             Next
                             If (local26 = $03) Then
@@ -246,6 +252,9 @@ Function editornew%()
                                 bezieraddto(local24)
                                 For local25 = $00 To $03 Step $01
                                     HideEntity(local24\h[local25])
+                                Next
+                                For local25 = 0 To 1
+                                    HideEntity(local24\hl[local25])
                                 Next
                             Next
                             curbezier = (Last bezier)
