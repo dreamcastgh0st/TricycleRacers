@@ -9,7 +9,7 @@ Function menuupdatecustommaps%(arg0$)
     local1 = ""
     Delete Each menucustommap
     local2 = (New menucustommap)
-    local3 = $00
+    local3 = 0
     Repeat
         local4 = nextfile(local0)
         If (local4 = "") Then
@@ -27,6 +27,12 @@ Function menuupdatecustommaps%(arg0$)
     If (len(local2\Field0) <= $01) Then
         Delete (Last menucustommap)
     EndIf
+
+    If (menucustommapsselected = Null) Then
+        menucustommapsselected = (First menucustommap)
+    EndIf
+    menuupdatecustommapsgadget(menucustommapsselected)
+
     If ((((First menucustommap) = Null) Or ((First menucustommap) = (Last menucustommap))) <> 0) Then
         alphahide("customup")
         alphahide("customdown")
@@ -34,6 +40,6 @@ Function menuupdatecustommaps%(arg0$)
         alphashow("customup")
         alphashow("customdown")
     EndIf
-    menucustommapsnext()
+
     Return $00
 End Function

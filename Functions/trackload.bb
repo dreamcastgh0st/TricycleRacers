@@ -97,7 +97,7 @@ Function trackload%(arg0$, arg1%)
     objectupdate()
     For local6 = $00 To $FF Step $01
         For local7 = $00 To $FF Step $01
-            modifyterrain(worldterrain, local6, local7, worldheight(local6, local7), $00)
+            modifyterrain(worldterrain, local6, local7, worldheight(local6, local7))
         Next
     Next
     trackloadtextures()
