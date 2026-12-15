@@ -33,7 +33,7 @@ Function gameupdatescoreboards%()
     alphasetvalue("raceovername", "0", left(local2, (len(local2) - $01)))
     local2 = ""
     For local1 = Each player
-        local2 = ((local2 + (Str local1\Field1)) + "|")
+        local2 = ((local2 + (Chr (local1\Field1 + 65))) + "|")
     Next
     alphasetvalue("raceoverheads", "0", left(local2, (len(local2) - $01)))
     local2 = ""
@@ -67,7 +67,7 @@ Function gameupdatescoreboards%()
     alphasetvalue("scorename", "0", left(local2, (len(local2) - $01)))
     local2 = ""
     For local1 = Each player
-        local2 = ((local2 + (Str local1\Field1)) + "|")
+        local2 = ((local2 + (Chr (local1\Field1 + 65))) + "|")
     Next
     alphasetvalue("scoreheads", "0", left(local2, (len(local2) - $01)))
     local2 = ""

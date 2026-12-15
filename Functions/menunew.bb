@@ -51,12 +51,7 @@ Function menunew%()
     emittersysteminit()
     menuscenenew()
     playerinit()
-    local1 = playernew("Computer", $00, $00, $FF, $FF, $00)
-    local1 = playernew("Computer", $01, $FF, $FF, $00, $00)
-    local1 = playernew("Computer", $02, $FF, $00, $00, $00)
-    local1 = playernew("Computer", $03, $FF, $00, $FF, $00)
-    local1 = playernew("Computer", $04, $00, $00, $FF, $00)
-    local1 = playernew("Computer", $05, $00, $B4, $00, $00)
+    playeraddcomputers(6)
     playertrackposition()
     gameevent = $04
     If (player1character = player2character) Then

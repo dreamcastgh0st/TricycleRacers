@@ -122,7 +122,7 @@ Function gamenew%(arg0%)
             If (menunumberplayers = $01) Then
                 player2 = playernew(player2name, player2character, $FF, $FF, $FF, $02)
             EndIf
-            playeraddcomputers(($07 - menunumberplayers))
+            playeraddcomputers((7 - menunumberplayers))
             Delete Each gamerace
             local7 = $00
             While (FileType(("Gfx\" + (Str local7))) = $01)
@@ -140,7 +140,7 @@ Function gamenew%(arg0%)
             If (menunumberplayers = $01) Then
                 player2 = playernew(player2name, player2character, $FF, $FF, $FF, $02)
             EndIf
-            playeraddcomputers($05)
+            playeraddcomputers((7 - menunumberplayers))
     End Select
     If (menunumberplayers = $00) Then
         For local0 = $00 To $03 Step $01

@@ -3281,15 +3281,17 @@ For a.alphagadget=Each alphagadget
 Next
 End Function
 
-Function alphasetvalue(id$,value1$,value2$="")
+Function alphasetvalue(id$,value1$,value2$="/*-!#?%&/()")
 For a.alphagadget=Each alphagadget
 	If a\id$=id$
 
 
 ;If value1$<>"" Then 
 a\value$[0]=value1$
-;If value2$<>"" Then 
-a\value$[1]=value2$
+
+If value2$<>"/*-!#?%&/()" Then
+    a\value$[1]=value2$
+EndIf
 
 Select a\typ
 
