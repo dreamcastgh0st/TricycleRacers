@@ -400,7 +400,7 @@ seedrnd(millisecs())
 ; TODO: framerate config and proper delta time
 gamefps = $32
 screenmodenew()
-languagenew("Language\0")
+languagenew("Language\0")   
 collisions($02, $01, $02, $02)
 collisions($02, $03, $02, $02)
 collisions($02, $04, $02, $02)
