@@ -1,9 +1,0 @@
-Type bezier
-    Field Field0#[3]
-    Field Field1#[3]
-    Field Field2#[3]
-    Field Field3%[3]
-    Field Field4.bezier
-    Field Field5.bezier
-    Field Field6#
-End Type
