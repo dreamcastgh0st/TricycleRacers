@@ -2,74 +2,45 @@ Function editorupdatecamera%()
     Local local0#
     Local local1#
     Local local2#
+
+	Local cam_speed#
+	cam_speed = 10.0 * (zoom / 1220.0)
+	DebugLog cam_speed
+
     If ((keydown($CB) Or (mousex() < $01)) <> 0) Then
-        tformvector(-10.0, 0.0, 0.0, editorcamerapivot, $00)
+        TFormVector(-cam_speed, 0.0, 0.0, editorcamerapivot, $00)
         xpos = (xpos + tformedx())
-        zpos = (zpos + tformedz())
-        If (0.0 > xpos) Then
-            xpos = 0.0
-        EndIf
-        If (0.0 > zpos) Then
-            zpos = 0.0
-        EndIf
-        If (1023.0 < xpos) Then
-            xpos = 1023.0
-        EndIf
-        If (1023.0 < zpos) Then
-            zpos = 1023.0
-        EndIf
+        zpos = (zpos + TFormedZ())
     EndIf
     If ((keydown($CD) Or (mousex() > (graphicswidth() - $02))) <> 0) Then
-        tformvector(10.0, 0.0, 0.0, editorcamerapivot, $00)
+        TFormVector(cam_speed, 0.0, 0.0, editorcamerapivot, $00)
         xpos = (xpos + tformedx())
-        zpos = (zpos + tformedz())
-        If (0.0 > xpos) Then
-            xpos = 0.0
-        EndIf
-        If (0.0 > zpos) Then
-            zpos = 0.0
-        EndIf
-        If (1023.0 < xpos) Then
-            xpos = 1023.0
-        EndIf
-        If (1023.0 < zpos) Then
-            zpos = 1023.0
-        EndIf
+        zpos = (zpos + TFormedZ())
     EndIf
     If ((keydown($D0) Or (mousey() > (graphicsheight() - $02))) <> 0) Then
-        tformvector(0.0, 0.0, -10.0, editorcamerapivot, $00)
+        TFormVector(0.0, 0.0, -cam_speed, editorcamerapivot, $00)
         xpos = (xpos + tformedx())
-        zpos = (zpos + tformedz())
-        If (0.0 > xpos) Then
-            xpos = 0.0
-        EndIf
-        If (0.0 > zpos) Then
-            zpos = 0.0
-        EndIf
-        If (1023.0 < xpos) Then
-            xpos = 1023.0
-        EndIf
-        If (1023.0 < zpos) Then
-            zpos = 1023.0
-        EndIf
+        zpos = (zpos + TFormedZ())
     EndIf
     If ((keydown($C8) Or (mousey() < $01)) <> 0) Then
-        tformvector(0.0, 0.0, 10.0, editorcamerapivot, $00)
+        TFormVector(0.0, 0.0, cam_speed, editorcamerapivot, $00)
         xpos = (xpos + tformedx())
-        zpos = (zpos + tformedz())
-        If (0.0 > xpos) Then
-            xpos = 0.0
-        EndIf
-        If (0.0 > zpos) Then
-            zpos = 0.0
-        EndIf
-        If (1023.0 < xpos) Then
-            xpos = 1023.0
-        EndIf
-        If (1023.0 < zpos) Then
-            zpos = 1023.0
-        EndIf
+        zpos = (zpos + TFormedZ())
     EndIf
+
+    If (0.0 > xpos) Then
+        xpos = 0.0
+    EndIf
+    If (0.0 > zpos) Then
+        zpos = 0.0
+    EndIf
+    If (1023.0 < xpos) Then
+        xpos = 1023.0
+    EndIf
+    If (1023.0 < zpos) Then
+        zpos = 1023.0
+    EndIf
+
     local0 = ((xpos - entityx(editorcamerapivot, $00)) * 0.1)
     local1 = ((((terrainheight(worldterrain, (Int (xpos / 4.0)), (Int (zpos / 4.0))) * 128.0) + -32.0) - entityy(editorcamerapivot, $00)) * 0.1)
     local2 = ((zpos - entityz(editorcamerapivot, $00)) * 0.1)

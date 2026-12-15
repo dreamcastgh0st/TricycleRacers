@@ -45,8 +45,8 @@ Function editornew%()
     Local local48%
     Local local49%
     Local local50#
-    Local local52#
-    Local local53#
+    Local brush_diameter#
+    Local brush_radius#
     Local local54%
     Local local55%
     Local local56#
@@ -471,16 +471,16 @@ Function editornew%()
                                         Select local8
                                             Case $00
                                                 click = $00
-                                                local52 = (((Float alphagetvalue("brushsize", $00)) * 10.0) + 5.0)
-                                                local53 = (local52 / 2.0)
-                                                For local54 = (Int (local46 - local53)) To (Int (local46 + local53)) Step $01
-                                                    For local55 = (Int (local47 - local53)) To (Int (local47 + local53)) Step $01
+                                                brush_diameter = (((Float alphagetvalue("brushsize", $00)) * 10.0) + 5.0)
+                                                brush_radius = (brush_diameter / 2.0)
+                                                For local54 = (Int (local46 - brush_radius)) To (Int (local46 + brush_radius)) Step $01
+                                                    For local55 = (Int (local47 - brush_radius)) To (Int (local47 + brush_radius)) Step $01
                                                         If (((((local54 >= $05) And (local54 <= $FA)) And (local55 >= $05)) And (local55 <= $FA)) <> 0) Then
                                                             local56 = ((Float local54) - local46)
                                                             local57 = ((Float local55) - local47)
                                                             local58 = Sqr(((local56 * local56) + (local57 * local57)))
-                                                            If (local53 > local58) Then
-                                                                worldheight(local54, local55) = (worldheight(local54, local55) - ((1.0 - (local58 / local53)) / 60.0))
+                                                            If (brush_radius > local58) Then
+                                                                worldheight(local54, local55) = (worldheight(local54, local55) - ((1.0 - (local58 / brush_radius)) / 60.0))
                                                                 If (0.0 > worldheight(local54, local55)) Then
                                                                     worldheight(local54, local55) = 0.0
                                                                 EndIf
@@ -494,16 +494,16 @@ Function editornew%()
                                                 Next
                                             Case $01
                                                 click = $00
-                                                local52 = (((Float alphagetvalue("brushsize", $00)) * 10.0) + 5.0)
-                                                local53 = (local52 / 2.0)
-                                                For local54 = (Int (local46 - local53)) To (Int (local46 + local53)) Step $01
-                                                    For local55 = (Int (local47 - local53)) To (Int (local47 + local53)) Step $01
+                                                brush_diameter = (((Float alphagetvalue("brushsize", $00)) * 10.0) + 5.0)
+                                                brush_radius = (brush_diameter / 2.0)
+                                                For local54 = (Int (local46 - brush_radius)) To (Int (local46 + brush_radius)) Step $01
+                                                    For local55 = (Int (local47 - brush_radius)) To (Int (local47 + brush_radius)) Step $01
                                                         If (((((local54 >= $05) And (local54 <= $FA)) And (local55 >= $05)) And (local55 <= $FA)) <> 0) Then
                                                             local56 = ((Float local54) - local46)
                                                             local57 = ((Float local55) - local47)
                                                             local58 = Sqr(((local56 * local56) + (local57 * local57)))
-                                                            If (local53 > local58) Then
-                                                                worldheight(local54, local55) = (((1.0 - (local58 / local53)) / 60.0) + worldheight(local54, local55))
+                                                            If (brush_radius > local58) Then
+                                                                worldheight(local54, local55) = (((1.0 - (local58 / brush_radius)) / 60.0) + worldheight(local54, local55))
                                                                 If (0.0 > worldheight(local54, local55)) Then
                                                                     worldheight(local54, local55) = 0.0
                                                                 EndIf
@@ -526,22 +526,22 @@ Function editornew%()
                                         local47 = (PickedZ() / 4.0)
                                         local48 = MouseX()
                                         local49 = MouseY()
-                                        local52 = (((Float alphagetvalue("brushsize", $00)) * 10.0) + 5.0)
-                                        local53 = (local52 / 2.0)
-                                        For local54 = (Int (local46 - local53)) To (Int (local46 + local53)) Step $01
-                                            For local55 = (Int (local47 - local53)) To (Int (local47 + local53)) Step $01
+                                        brush_diameter = (((Float alphagetvalue("brushsize", $00)) * 10.0) + 5.0)
+                                        brush_radius = (brush_diameter / 2.0)
+                                        For local54 = (Int (local46 - brush_radius)) To (Int (local46 + brush_radius)) Step $01
+                                            For local55 = (Int (local47 - brush_radius)) To (Int (local47 + brush_radius)) Step $01
                                                 If (((((local54 >= $05) And (local54 <= $FA)) And (local55 >= $05)) And (local55 <= $FA)) <> 0) Then
                                                     local56 = ((Float local54) - local46)
                                                     local57 = ((Float local55) - local47)
                                                     local58 = Sqr(((local56 * local56) + (local57 * local57)))
-                                                    If (local53 > local58) Then
+                                                    If (brush_radius > local58) Then
                                                         If (local50 > worldheight(local54, local55)) Then
-                                                            worldheight(local54, local55) = (((1.0 - (local58 / local53)) / 60.0) + worldheight(local54, local55))
+                                                            worldheight(local54, local55) = (((1.0 - (local58 / brush_radius)) / 60.0) + worldheight(local54, local55))
                                                             If (local50 < worldheight(local54, local55)) Then
                                                                 worldheight(local54, local55) = local50
                                                             EndIf
                                                         Else
-                                                            worldheight(local54, local55) = (worldheight(local54, local55) - ((1.0 - (local58 / local53)) / 60.0))
+                                                            worldheight(local54, local55) = (worldheight(local54, local55) - ((1.0 - (local58 / brush_radius)) / 60.0))
                                                             If (local50 > worldheight(local54, local55)) Then
                                                                 worldheight(local54, local55) = local50
                                                             EndIf
