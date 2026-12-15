@@ -1,2 +1,6 @@
+# don't push config options
 Gfx/options
 Setup.ini
+
+# don't push built exes
+/*.exe

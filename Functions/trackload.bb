@@ -42,8 +42,8 @@ Function trackload%(arg0$, arg1%)
     For local4 = $01 To local3 Step $01
         local0 = (New bezier)
         For local5 = $00 To $03 Step $01
-            local0\Field0[local5] = (Float readline(local1))
-            local0\Field2[local5] = (Float readline(local1))
+            local0\px[local5] = (Float readline(local1))
+            local0\pz[local5] = (Float readline(local1))
         Next
         If (arg1 = $01) Then
             bezieraddto(local0)
@@ -52,7 +52,7 @@ Function trackload%(arg0$, arg1%)
     For local0 = Each bezier
         local0\Field4 = bezierfindload((Int readline(local1)))
         local0\Field5 = bezierfindload((Int readline(local1)))
-        local0\Field6 = bezierlength(local0)
+        local0\len = bezierlength(local0)
     Next
     For local6 = $00 To $FF Step $01
         For local7 = $00 To $FF Step $01

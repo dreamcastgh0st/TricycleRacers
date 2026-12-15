@@ -86,15 +86,15 @@ Function tracknew%(arg0%, arg1%, arg2#, arg3#, arg4#, arg5%, arg6%)
     local9 = createpivot($00)
     local10 = (First bezier)
     local11 = -0.01
-    local12 = ((((((3.0 * local10\Field0[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\Field0[$00])) + (((3.0 * local10\Field0[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\Field0[$01]))
-    local13 = ((((((3.0 * local10\Field2[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\Field2[$00])) + (((3.0 * local10\Field2[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\Field2[$01]))
+    local12 = ((((((3.0 * local10\px[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\px[$00])) + (((3.0 * local10\px[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\px[$01]))
+    local13 = ((((((3.0 * local10\pz[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\pz[$00])) + (((3.0 * local10\pz[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\pz[$01]))
     local14 = ((terrainheight(worldterrain, (Int (local12 / 4.0)), (Int (local13 / 4.0))) * 128.0) + -32.0)
     local15 = terrainy(worldterrain, local12, local14, local13)
     For local10 = Each bezier
         local11 = 0.0
         Repeat
-            local16 = ((((((3.0 * local10\Field0[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\Field0[$00])) + (((3.0 * local10\Field0[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\Field0[$01]))
-            local17 = ((((((3.0 * local10\Field2[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\Field2[$00])) + (((3.0 * local10\Field2[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\Field2[$01]))
+            local16 = ((((((3.0 * local10\px[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\px[$00])) + (((3.0 * local10\px[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\px[$01]))
+            local17 = ((((((3.0 * local10\pz[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\pz[$00])) + (((3.0 * local10\pz[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\pz[$01]))
             local14 = ((terrainheight(worldterrain, (Int (local16 / 4.0)), (Int (local17 / 4.0))) * 128.0) + -32.0)
             local18 = terrainy(worldterrain, local16, local14, local17)
             local19 = (local12 - local16)
@@ -239,9 +239,9 @@ Function tracknew%(arg0%, arg1%, arg2#, arg3#, arg4#, arg5%, arg6%)
     Next
     local47 = (First bezier)
     local48 = (Last bezier)
-    local19 = (local47\Field0[$00] - local48\Field0[$01])
-    local20 = (local47\Field1[$00] - local48\Field1[$01])
-    local21 = (local47\Field2[$00] - local48\Field2[$01])
+    local19 = (local47\px[$00] - local48\px[$01])
+    local20 = (local47\py[$00] - local48\py[$01])
+    local21 = (local47\pz[$00] - local48\pz[$01])
     local22 = sqr((((local19 * local19) + (local20 * local20)) + (local21 * local21)))
     If (10.0 > local22) Then
         addtriangle(local0, $00, ((local5 + $01) - $03), (local5 - $03))

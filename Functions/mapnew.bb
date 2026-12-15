@@ -31,13 +31,13 @@ Function mapnew%(arg0%, arg1#)
     local7 = $FFFFFFFE
     local8 = (First bezier)
     local9 = (- arg1)
-    local10 = ((((((3.0 * local8\Field0[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\Field0[$00])) + (((3.0 * local8\Field0[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\Field0[$01]))
-    local11 = ((((((3.0 * local8\Field2[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\Field2[$00])) + (((3.0 * local8\Field2[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\Field2[$01]))
+    local10 = ((((((3.0 * local8\px[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\px[$00])) + (((3.0 * local8\px[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\px[$01]))
+    local11 = ((((((3.0 * local8\pz[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\pz[$00])) + (((3.0 * local8\pz[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\pz[$01]))
     For local8 = Each bezier
         local9 = 0.0
         While (1.0 > local9)
-            local12 = ((((((3.0 * local8\Field0[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\Field0[$00])) + (((3.0 * local8\Field0[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\Field0[$01]))
-            local13 = ((((((3.0 * local8\Field2[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\Field2[$00])) + (((3.0 * local8\Field2[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\Field2[$01]))
+            local12 = ((((((3.0 * local8\px[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\px[$00])) + (((3.0 * local8\px[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\px[$01]))
+            local13 = ((((((3.0 * local8\pz[$02]) * ((1.0 - local9) ^ 2.0)) * local9) + (((1.0 - local9) ^ 3.0) * local8\pz[$00])) + (((3.0 * local8\pz[$03]) * (1.0 - local9)) * (local9 ^ 2.0))) + ((local9 ^ 3.0) * local8\pz[$01]))
             local14 = (local10 - local12)
             local15 = (local11 - local13)
             local16 = sqr((((local14 * local14) + (Float (local17 * local17))) + (local15 * local15)))

@@ -168,7 +168,7 @@ Function editornew%()
                                 EntityPickMode(worldterrain, $02, $01)
                                 For local24 = Each bezier
                                     For local25 = $00 To $03 Step $01
-                                        ShowEntity(local24\Field3[local25])
+                                        ShowEntity(local24\h[local25])
                                     Next
                                 Next
                                 tracklighttype = $FFFFFFFF
@@ -185,7 +185,7 @@ Function editornew%()
                         If (local7 <> $03) Then
                             For local24 = Each bezier
                                 For local25 = $00 To $03 Step $01
-                                    HideEntity(local24\Field3[local25])
+                                    HideEntity(local24\h[local25])
                                 Next
                             Next
                             If (local26 = $03) Then
@@ -245,7 +245,7 @@ Function editornew%()
                             For local24 = Each bezier
                                 bezieraddto(local24)
                                 For local25 = $00 To $03 Step $01
-                                    HideEntity(local24\Field3[local25])
+                                    HideEntity(local24\h[local25])
                                 Next
                             Next
                             curbezier = (Last bezier)
@@ -366,7 +366,7 @@ Function editornew%()
                 If (local18 = "newpiece") Then
                     local34 = (Last bezier)
                     local35 = CreatePivot($00)
-                    PositionEntity(local35, local34\Field0[$01], 1.0, local34\Field2[$01], $00)
+                    PositionEntity(local35, local34\px[1], 1.0, local34\pz[1], $00)
                     RotateEntity(local35, 0.0, tracklastangle, 0.0, $00)
                     TFormPoint(0.0, 0.0, 33.33, local35, $00)
                     local36 = TFormedX()
@@ -378,7 +378,7 @@ Function editornew%()
                     local40 = TFormedX()
                     local41 = TFormedZ()
                     FreeEntity(local35)
-                    curbezier = beziernew(local34\Field0[$01], local34\Field2[$01], local36, local37, local38, local39, local40, local41)
+                    curbezier = beziernew(local34\px[1], local34\pz[1], local36, local37, local38, local39, local40, local41)
                     bezierconnect()
                     trackupdate()
                 EndIf
@@ -572,7 +572,7 @@ Function editornew%()
                                         local59 = $01
                                         For local24 = Each bezier
                                             For local22 = $00 To $03 Step $01
-                                                EntityPickMode(local24\Field3[local22], $00, $01)
+                                                EntityPickMode(local24\h[local22], $00, $01)
                                             Next
                                         Next
                                         EntityPickMode(track, $00, $01)
@@ -581,39 +581,39 @@ Function editornew%()
                                 Case $01
                                     local35 = CameraPick(editorcamera, (Float MouseX()), (Float MouseY()))
                                     If (local35 = worldterrain) Then
-                                        local62 = curbezier\Field0[curbezierpoint]
-                                        local63 = curbezier\Field1[curbezierpoint]
-                                        local64 = curbezier\Field2[curbezierpoint]
+                                        local62 = curbezier\px[curbezierpoint]
+                                        local63 = curbezier\py[curbezierpoint]
+                                        local64 = curbezier\pz[curbezierpoint]
                                         local65 = PickedX()
                                         local66 = PickedY()
                                         local67 = PickedZ()
                                         local24 = (First bezier)
-                                        local56 = (local24\Field0[$00] - local65)
-                                        local68 = (local24\Field1[$00] - local66)
-                                        local57 = (local24\Field2[$00] - local67)
+                                        local56 = (local24\px[$00] - local65)
+                                        local68 = (local24\py[$00] - local66)
+                                        local57 = (local24\pz[$00] - local67)
                                         local58 = Sqr((((local56 * local56) + (local68 * local68)) + (local57 * local57)))
                                         If (((10.0 > local58) And (curbezier <> local24)) <> 0) Then
-                                            local65 = local24\Field0[$00]
-                                            local66 = local24\Field1[$00]
-                                            local67 = local24\Field2[$00]
+                                            local65 = local24\px[$00]
+                                            local66 = local24\py[$00]
+                                            local67 = local24\pz[$00]
                                         EndIf
                                         local24 = (Last bezier)
-                                        local56 = (local24\Field0[$01] - local65)
-                                        local68 = (local24\Field1[$01] - local66)
-                                        local57 = (local24\Field2[$01] - local67)
+                                        local56 = (local24\px[$01] - local65)
+                                        local68 = (local24\py[$01] - local66)
+                                        local57 = (local24\pz[$01] - local67)
                                         local58 = Sqr((((local56 * local56) + (local68 * local68)) + (local57 * local57)))
                                         If (((10.0 > local58) And (curbezier <> local24)) <> 0) Then
-                                            local65 = local24\Field0[$01]
-                                            local66 = local24\Field1[$01]
-                                            local67 = local24\Field2[$01]
+                                            local65 = local24\px[$01]
+                                            local66 = local24\py[$01]
+                                            local67 = local24\pz[$01]
                                         EndIf
                                         beziermovepoint(curbezier, curbezierpoint, local65, local66, local67)
                                         bezierupdate(curbezier, curbezier)
                                         trackupdate()
                                         If (temptrackvar <> $00) Then
-                                            curbezier\Field0[curbezierpoint] = local62
-                                            curbezier\Field1[curbezierpoint] = local63
-                                            curbezier\Field2[curbezierpoint] = local64
+                                            curbezier\px[curbezierpoint] = local62
+                                            curbezier\py[curbezierpoint] = local63
+                                            curbezier\pz[curbezierpoint] = local64
                                             bezierupdate(curbezier, curbezier)
                                             trackupdate()
                                         EndIf
@@ -625,7 +625,7 @@ Function editornew%()
                                 local59 = $00
                                 For local24 = Each bezier
                                     For local22 = $00 To $03 Step $01
-                                        EntityPickMode(local24\Field3[local22], $02, $01)
+                                        EntityPickMode(local24\h[local22], $02, $01)
                                     Next
                                 Next
                                 EntityPickMode(track, $02, $01)

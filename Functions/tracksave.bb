@@ -30,8 +30,8 @@ Function tracksave%(arg0$)
     writeline(local0, (Str local1))
     For local2 = Each bezier
         For local1 = $00 To $03 Step $01
-            writeline(local0, (Str local2\Field0[local1]))
-            writeline(local0, (Str local2\Field2[local1]))
+            writeline(local0, (Str local2\px[local1]))
+            writeline(local0, (Str local2\pz[local1]))
         Next
     Next
     For local2 = Each bezier

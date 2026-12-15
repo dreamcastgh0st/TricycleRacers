@@ -19,11 +19,11 @@ Function playertrackposition%()
     local3 = 0.15
     For local4 = Each player
         local5 = local3
-        local6 = ((((((3.0 * local1\Field0[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\Field0[$00])) + (((3.0 * local1\Field0[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\Field0[$01]))
-        local7 = ((((((3.0 * local1\Field2[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\Field2[$00])) + (((3.0 * local1\Field2[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\Field2[$01]))
+        local6 = ((((((3.0 * local1\px[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\px[$00])) + (((3.0 * local1\px[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\px[$01]))
+        local7 = ((((((3.0 * local1\pz[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\pz[$00])) + (((3.0 * local1\pz[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\pz[$01]))
         local5 = (local3 + 0.005)
-        local8 = ((((((3.0 * local1\Field0[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\Field0[$00])) + (((3.0 * local1\Field0[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\Field0[$01]))
-        local9 = ((((((3.0 * local1\Field2[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\Field2[$00])) + (((3.0 * local1\Field2[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\Field2[$01]))
+        local8 = ((((((3.0 * local1\px[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\px[$00])) + (((3.0 * local1\px[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\px[$01]))
+        local9 = ((((((3.0 * local1\pz[$02]) * ((1.0 - local5) ^ 2.0)) * local5) + (((1.0 - local5) ^ 3.0) * local1\pz[$00])) + (((3.0 * local1\pz[$03]) * (1.0 - local5)) * (local5 ^ 2.0))) + ((local5 ^ 3.0) * local1\pz[$01]))
         local10 = (local6 - local8)
         local11 = (local7 - local9)
         local12 = atan2(local10, (- local11))

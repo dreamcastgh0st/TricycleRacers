@@ -4,19 +4,35 @@ Function trackupdate%()
     Local local2%
     trackdelete()
     tracknew(trackbrush, trackbrushwall, trackwidth, trackheight, tracksec, tracklighttype, tracklightsec)
-    entitypickmode(track, $02, $01)
-    entitypickmode(worldterrain, $02, $01)
+    EntityPickMode(track, 2)
+    EntityPickMode(worldterrain, 2)
+
+    ; hide bezier handles from picking (required or else the handles float upwards)
     For local0 = Each bezier
-        For local1 = $00 To $03 Step $01
-            If (local0\Field3[local1] <> $00) Then
-                local2 = linepick(local0\Field0[local1], 400.0, local0\Field2[local1], 0.0, -600.0, 0.0, 0.0)
-                If (local2 <> $00) Then
-                    local0\Field1[local1] = pickedy()
+        For local1 = 0 To 3
+            If (local0\h[local1] <> 0) Then HideEntity(local0\h[local1])
+        Next
+    Next
+
+    ; actually update track
+    For local0 = Each bezier
+        For local1 = 0 To 3
+            If (local0\h[local1] <> 0) Then
+                local2 = LinePick(local0\px[local1], 400, local0\pz[local1], 0, -600, 0)
+                If (local2 <> 0) Then
+                    local0\py[local1] = PickedY()
                     bezierupdate(local0, local0)
                 EndIf
             EndIf
         Next
     Next
-    entitypickmode(track, $00, $01)
+
+    ; show handles again
+    For local0 = Each bezier
+        For local1 = 0 To 3
+            If (local0\h[local1] <> 0) Then ShowEntity(local0\h[local1])
+        Next
+    Next
+    EntityPickMode(track, 0)
     Return $00
 End Function
