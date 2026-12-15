@@ -4,7 +4,7 @@ Function trackupdate%()
     Local local2%
     trackdelete()
     tracknew(trackbrush, trackbrushwall, trackwidth, trackheight, tracksec, tracklighttype, tracklightsec)
-    EntityPickMode(track, 2)
+    EntityPickMode(track, 0) ; why??
     EntityPickMode(worldterrain, 2)
 
     ; hide bezier handles from picking (required or else the handles float upwards)

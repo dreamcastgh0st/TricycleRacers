@@ -88,6 +88,7 @@ Function tracknew%(arg0%, arg1%, arg2#, arg3#, arg4#, arg5%, arg6%)
     local11 = -0.01
     local12 = ((((((3.0 * local10\px[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\px[$00])) + (((3.0 * local10\px[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\px[$01]))
     local13 = ((((((3.0 * local10\pz[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\pz[$00])) + (((3.0 * local10\pz[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\pz[$01]))
+    bezheight# = ((((((3.0 * local10\py[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\py[$00])) + (((3.0 * local10\py[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\py[$01]))
     local14 = ((terrainheight(worldterrain, (Int (local12 / 4.0)), (Int (local13 / 4.0))) * 128.0) + -32.0)
     local15 = terrainy(worldterrain, local12, local14, local13)
     For local10 = Each bezier
@@ -95,6 +96,7 @@ Function tracknew%(arg0%, arg1%, arg2#, arg3#, arg4#, arg5%, arg6%)
         Repeat
             local16 = ((((((3.0 * local10\px[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\px[$00])) + (((3.0 * local10\px[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\px[$01]))
             local17 = ((((((3.0 * local10\pz[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\pz[$00])) + (((3.0 * local10\pz[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\pz[$01]))
+            bezheight# = ((((((3.0 * local10\py[$02]) * ((1.0 - local11) ^ 2.0)) * local11) + (((1.0 - local11) ^ 3.0) * local10\py[$00])) + (((3.0 * local10\py[$03]) * (1.0 - local11)) * (local11 ^ 2.0))) + ((local11 ^ 3.0) * local10\py[$01]))
             local14 = ((terrainheight(worldterrain, (Int (local16 / 4.0)), (Int (local17 / 4.0))) * 128.0) + -32.0)
             local18 = terrainy(worldterrain, local16, local14, local17)
             local19 = (local12 - local16)
@@ -121,7 +123,8 @@ Function tracknew%(arg0%, arg1%, arg2#, arg3#, arg4#, arg5%, arg6%)
                 If (0.0 > local24) Then
                     local24 = 0.0
                 EndIf
-                positionentity(local8, local16, local24, local17, $00)
+                positionentity(local8, local16, local24, local17)
+                ;positionentity(local8, local16, bezheight, local17)
                 If (local27 = $00) Then
                     local7 = (local7 + 0.1)
                     If (0.9 < local7) Then

@@ -100,6 +100,11 @@ Function trackload%(arg0$, arg1%)
             modifyterrain(worldterrain, local6, local7, worldheight(local6, local7))
         Next
     Next
+    For b.bezier = Each bezier
+        For num = 0 To 3
+            b\py[num] = ((terrainheight(worldterrain, (Int (b\px[num] / 4.0)), (Int (b\pz[num] / 4.0))) * 128.0) + -32.0)
+        Next
+    Next
     trackloadtextures()
     trackupdate()
     lightentity(track, $40, $40, $40)
