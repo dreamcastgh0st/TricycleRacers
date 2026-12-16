@@ -12,6 +12,9 @@ Type bezier
     Field len#
 End Type
 
+Global curbezier.bezier
+Global curbezierpoint%
+
 Function updateline%(line%, cone%, ax#, ay#, az#, bx#, by#, bz#)
     dx# = bx - ax
     dy# = by - ay

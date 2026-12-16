@@ -1,3 +1,78 @@
+Dialect "secure"
+
+Type gamerace
+    Field Field0$
+    Field Field1%
+    Field Field2.player
+End Type
+
+Global gamecamera%
+Global gamecamera2%
+Global gamecamerapivot%
+Global gamecamerapivot2%
+Global gameendtimer%
+Global gameevent%
+Global gameeventmenuremember$
+Global gameeventremember%
+Global gamefps%
+Global gamemenuhandle%
+Global gamerace.gamerace
+Global gameraceover%
+Global gamestarttimer%
+Global gametype%
+Global gamevolume#
+Global gameworldchampionshipimage%
+
+Dim gamepowerup.alphagadget($02)
+Dim gamesound%($0A)
+
+Function gamedelete%()
+    Local local0%
+    loadingscreen()
+    worlddelete()
+    powerupdeleteall()
+    powerupclear()
+    objectdeleteall()
+    objectclear()
+    trackclear()
+    trackdelete()
+    playerclear()
+    playerdeleteall()
+    weapondeleteall()
+    weaponclear()
+    lightclear()
+    lightdeleteall()
+    emittersystemclear()
+    mapdelete()
+    For local0 = $00 To $03 Step $01
+        If (gamesound(local0) <> $00) Then
+            freesound(gamesound(local0))
+            gamesound(local0) = $00
+        EndIf
+    Next
+    If (gameworldchampionshipimage <> $00) Then
+        freetexture(gameworldchampionshipimage)
+        gameworldchampionshipimage = $00
+    EndIf
+    If (gamecamera <> $00) Then
+        freeentity(gamecamera)
+        gamecamera = $00
+    EndIf
+    If (gamecamerapivot <> $00) Then
+        freeentity(gamecamerapivot)
+        gamecamerapivot = $00
+    EndIf
+    If (gamecamera2 <> $00) Then
+        freeentity(gamecamera2)
+        gamecamera2 = $00
+    EndIf
+    If (gamecamerapivot2 <> $00) Then
+        freeentity(gamecamerapivot2)
+        gamecamerapivot2 = $00
+    EndIf
+    Return $00
+End Function
+
 Function gamenew%(arg0%)
     Local local0%
     Local local1%
@@ -511,5 +586,276 @@ Function gamenew%(arg0%)
     Forever
     alphaclear()
     gamedelete()
+    Return $00
+End Function
+
+Function gameracedelete%(arg0.gamerace)
+    Delete arg0
+    Return $00
+End Function
+
+Function gameracenew.gamerace(arg0$, arg1%)
+    Local local0.gamerace
+    local0 = (New gamerace)
+    local0\Field0 = arg0
+    local0\Field1 = arg1
+    Return local0
+    Return Null
+End Function
+
+Function gameupdate%()
+    Local local0%
+    Local local1#
+    Local local2#
+    Local local3#
+    Local local4#
+    Local local5%
+    Local local6#
+    Local local7#
+    Local local8#
+    Local local9#
+    Local local10%
+    If ((((player1\Field2 > $00) And (gameevent <> $FFFFFFF6)) And (gameevent <> $FFFFFFF5)) <> 0) Then
+        tformpoint(0.0, 5.0, -7.0, player1\Field4, $00)
+        local0 = linepick(tformedx(), 500.0, tformedz(), 0.0, -510.0, 0.0, 0.0)
+        local1 = (pickedy() + 5.0)
+        If (tformedy() > local1) Then
+            local1 = tformedy()
+        EndIf
+        local2 = ((tformedx() - entityx(gamecamera, $00)) * 0.2)
+        local3 = ((local1 - entityy(gamecamera, $00)) * 0.2)
+        local4 = ((tformedz() - entityz(gamecamera, $00)) * 0.2)
+        translateentity(gamecamera, local2, local3, local4, $00)
+        tformpoint(0.0, 5.0, -4.0, player1\Field4, $00)
+        local2 = ((tformedx() - entityx(gamecamerapivot, $00)) * 0.3)
+        local3 = ((tformedy() - entityy(gamecamerapivot, $00)) * 0.3)
+        local4 = ((tformedz() - entityz(gamecamerapivot, $00)) * 0.3)
+        translateentity(gamecamerapivot, local2, local3, local4, $00)
+        editorpoint(gamecamera, entityx(gamecamerapivot, $00), entityy(gamecamerapivot, $00), entityz(gamecamerapivot, $00))
+    Else
+        local5 = (millisecs() / $14)
+        local6 = ((sin((Float (millisecs() / $0A))) * 10.0) + 20.0)
+        local7 = (entityx(player1\Field4, $00) + (sin((Float local5)) * local6))
+        local8 = (entityy(player1\Field4, $00) + 5.0)
+        local9 = (entityz(player1\Field4, $00) + (cos((Float local5)) * local6))
+        local0 = linepick(local7, 500.0, local9, 0.0, -510.0, 0.0, 0.0)
+        local1 = (pickedy() + 8.0)
+        If (local8 > local1) Then
+            local1 = local8
+        EndIf
+        local2 = ((local7 - entityx(gamecamera, $00)) * 0.2)
+        local3 = ((local1 - entityy(gamecamera, $00)) * 0.2)
+        local4 = ((local9 - entityz(gamecamera, $00)) * 0.2)
+        translateentity(gamecamera, local2, local3, local4, $00)
+        tformpoint(0.0, 4.0, 0.0, player1\Field4, $00)
+        local2 = ((tformedx() - entityx(gamecamerapivot, $00)) * 0.9)
+        local3 = ((tformedy() - entityy(gamecamerapivot, $00)) * 0.9)
+        local4 = ((tformedz() - entityz(gamecamerapivot, $00)) * 0.9)
+        translateentity(gamecamerapivot, local2, local3, local4, $00)
+        pointentity(gamecamera, gamecamerapivot, 0.0)
+    EndIf
+    If (menunumberplayers = $01) Then
+        If ((((player2\Field2 > $00) And (gameevent <> $FFFFFFF6)) And (gameevent <> $FFFFFFF5)) <> 0) Then
+            tformpoint(0.0, 5.0, -7.0, player2\Field4, $00)
+            local0 = linepick(tformedx(), 500.0, tformedz(), 0.0, -510.0, 0.0, 0.0)
+            local1 = (pickedy() + 5.0)
+            If (tformedy() > local1) Then
+                local1 = tformedy()
+            EndIf
+            local2 = ((tformedx() - entityx(gamecamera2, $00)) * 0.2)
+            local3 = ((local1 - entityy(gamecamera2, $00)) * 0.2)
+            local4 = ((tformedz() - entityz(gamecamera2, $00)) * 0.2)
+            translateentity(gamecamera2, local2, local3, local4, $00)
+            tformpoint(0.0, 5.0, -4.0, player2\Field4, $00)
+            local2 = ((tformedx() - entityx(gamecamerapivot2, $00)) * 0.3)
+            local3 = ((tformedy() - entityy(gamecamerapivot2, $00)) * 0.3)
+            local4 = ((tformedz() - entityz(gamecamerapivot2, $00)) * 0.3)
+            translateentity(gamecamerapivot2, local2, local3, local4, $00)
+            editorpoint(gamecamera2, entityx(gamecamerapivot2, $00), entityy(gamecamerapivot2, $00), entityz(gamecamerapivot2, $00))
+        Else
+            local10 = (millisecs() / $14)
+            local6 = ((sin((Float (millisecs() / $0A))) * 10.0) + 20.0)
+            local7 = (entityx(player2\Field4, $00) + (sin((Float local10)) * local6))
+            local8 = (entityy(player2\Field4, $00) + 5.0)
+            local9 = (entityz(player2\Field4, $00) + (cos((Float local10)) * local6))
+            local0 = linepick(local7, 500.0, local9, 0.0, -510.0, 0.0, 0.0)
+            local1 = (pickedy() + 8.0)
+            If (local8 > local1) Then
+                local1 = local8
+            EndIf
+            local2 = ((local7 - entityx(gamecamera2, $00)) * 0.2)
+            local3 = ((local1 - entityy(gamecamera2, $00)) * 0.2)
+            local4 = ((local9 - entityz(gamecamera2, $00)) * 0.2)
+            translateentity(gamecamera2, local2, local3, local4, $00)
+            tformpoint(0.0, 4.0, 0.0, player2\Field4, $00)
+            local2 = ((tformedx() - entityx(gamecamerapivot2, $00)) * 0.9)
+            local3 = ((tformedy() - entityy(gamecamerapivot2, $00)) * 0.9)
+            local4 = ((tformedz() - entityz(gamecamerapivot2, $00)) * 0.9)
+            translateentity(gamecamerapivot2, local2, local3, local4, $00)
+            pointentity(gamecamera2, gamecamerapivot2, 0.0)
+        EndIf
+    EndIf
+    If (gameevent <> $FFFFFFF5) Then
+        playerupdate()
+    EndIf
+    worldupdate()
+    powerupupdate()
+    weaponupdate()
+    emitterupdate()
+    worldupdatesky(gamecamera)
+    Return $00
+End Function
+
+Function gameupdatescoreboards%()
+    Local local0%
+    Local local1.player
+    Local local2$
+    Local local3%
+    Local local5.player
+    Local local6%
+    Local local7.player
+    Local local8.player
+    local0 = $00
+    For local1 = Each player
+        local0 = (local0 + $01)
+    Next
+    local2 = ""
+    For local3 = $01 To local0 Step $01
+        Select local3
+            Case $01
+                local2 = (local2 + "1st|")
+            Case $02
+                local2 = (local2 + "2nd|")
+            Case $03
+                local2 = (local2 + "3nd|")
+            Default
+                local2 = ((local2 + (Str local3)) + "th|")
+        End Select
+    Next
+    alphasetvalue("raceoverpos", "0", left(local2, (len(local2) - $01)))
+    alphasetvalue("scorepos", "0", left(local2, (len(local2) - $01)))
+    local2 = ""
+    For local1 = Each player
+        local2 = ((local2 + local1\Field0) + "|")
+    Next
+    alphasetvalue("raceovername", "0", left(local2, (len(local2) - $01)))
+    local2 = ""
+    For local1 = Each player
+        local2 = ((local2 + (Chr (local1\Field1 + 65))) + "|")
+    Next
+    alphasetvalue("raceoverheads", "0", left(local2, (len(local2) - $01)))
+    local2 = ""
+    For local1 = Each player
+        local2 = ((local2 + (Str local1\Field43)) + "|")
+    Next
+    alphasetvalue("raceoverscore", "0", left(local2, (len(local2) - $01)))
+    local5 = (First player)
+    local6 = $01
+    While (local6 <> 0)
+        local6 = $00
+        local7 = (Last player)
+        While (local7 <> local5)
+            local8 = (Before local7)
+            If (local8 = Null) Then
+                Exit
+            EndIf
+            If (local7\Field44 > local8\Field44) Then
+                Insert local8 After local7
+                local6 = $01
+            Else
+                local7 = local8
+            EndIf
+        Wend
+        local5 = (After local7)
+    Wend
+    local2 = ""
+    For local1 = Each player
+        local2 = ((local2 + local1\Field0) + "|")
+    Next
+    alphasetvalue("scorename", "0", left(local2, (len(local2) - $01)))
+    local2 = ""
+    For local1 = Each player
+        local2 = ((local2 + (Chr (local1\Field1 + 65))) + "|")
+    Next
+    alphasetvalue("scoreheads", "0", left(local2, (len(local2) - $01)))
+    local2 = ""
+    For local1 = Each player
+        local2 = ((local2 + (Str local1\Field44)) + "|")
+    Next
+    alphasetvalue("scorescore", "0", left(local2, (len(local2) - $01)))
+    Return $00
+End Function
+
+Function gameupdatescores%()
+    Local local0.player
+    Local local1.player
+    Local local2.player
+    Local local3%
+    Local local4.player
+    Local local5.player
+    Local local6%
+    local0 = Null
+    For local1 = Each player
+        If (local1\Field42 = $00) Then
+            local0 = local1
+            Exit
+        EndIf
+    Next
+    If (local0 <> Null) Then
+        local0 = (Before local0)
+        If (local0 = Null) Then
+            local0 = (First player)
+        EndIf
+        For local1 = Each player
+            If (local1\Field42 = $00) Then
+                local1\Field42 = (local0\Field42 + ((local1\Field38 + $01) * $0A))
+            EndIf
+        Next
+    EndIf
+    local2 = (First player)
+    local3 = $01
+    While (local3 <> 0)
+        local3 = $00
+        local4 = (Last player)
+        While (local4 <> local2)
+            local5 = (Before local4)
+            If (local5 = Null) Then
+                Exit
+            EndIf
+            If (local4\Field42 < local5\Field42) Then
+                Insert local5 After local4
+                local3 = $01
+            Else
+                local4 = local5
+            EndIf
+        Wend
+        local2 = (After local4)
+    Wend
+    local6 = $00
+    For local1 = Each player
+        local1\Field38 = local6
+        local6 = (local6 + $01)
+    Next
+    For local1 = Each player
+        Select local1\Field38
+            Case $00
+                local1\Field43 = $0E
+            Case $01
+                local1\Field43 = $0A
+            Case $02
+                local1\Field43 = $08
+            Case $03
+                local1\Field43 = $05
+            Case $04
+                local1\Field43 = $04
+            Case $05
+                local1\Field43 = $02
+            Case $06
+                local1\Field43 = $01
+            Default
+                local1\Field43 = $00
+        End Select
+        local1\Field44 = (local1\Field44 + local1\Field43)
+    Next
     Return $00
 End Function

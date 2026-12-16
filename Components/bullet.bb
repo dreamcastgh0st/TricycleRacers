@@ -1,3 +1,46 @@
+Dialect "secure"
+
+Type bullet
+    Field Field0.player
+    Field Field1%
+    Field Field2.emitter
+    Field Field3#
+    Field Field4%
+End Type
+
+Function bulletdelete%(arg0.bullet)
+    If (arg0\Field2 <> Null) Then
+        emitterdelete(arg0\Field2)
+    EndIf
+    freeentity(arg0\Field1)
+    Delete arg0
+    Return $00
+End Function
+
+Function bulletdeleteall%()
+    Local local0.bullet
+    For local0 = Each bullet
+        bulletdelete(local0)
+    Next
+    Return $00
+End Function
+
+Function bulletnew.bullet(arg0.player, arg1#, arg2#, arg3#, arg4#, arg5#, arg6#, arg7.emittertype, arg8#, arg9%)
+    Local local0.bullet
+    local0 = (New bullet)
+    local0\Field0 = arg0
+    local0\Field1 = createpivot($00)
+    local0\Field2 = emitternew(arg7, arg1, arg2, arg3, $00, local0\Field1, 0.0, 0.0, 0.0)
+    positionentity(local0\Field1, arg1, arg2, arg3, $00)
+    rotateentity(local0\Field1, arg4, arg5, arg6, $00)
+    local0\Field3 = arg8
+    local0\Field4 = (millisecs() + arg9)
+    entityradius(local0\Field1, 0.05, 0.0)
+    entitytype(local0\Field1, $02, $00)
+    Return local0
+    Return Null
+End Function
+
 Function bulletupdate%()
     Local local0.bullet
     Local local1#
