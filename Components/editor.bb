@@ -1,3 +1,54 @@
+Dialect "secure"
+
+Global editorcamera%
+Global editorcamerapivot%
+Global editorground%
+Global editorgroundbrush%
+Global editorgroundtexture%
+Global editorloadsave%
+Global editorskytexture%
+Global editortracklighttexture%
+Global editortracklighttype%
+
+Function editordelete%()
+    loadingscreen()
+    If (editorcamera <> $00) Then
+        freeentity(editorcamera)
+        editorcamera = $00
+    EndIf
+    If (editorcamerapivot <> $00) Then
+        freeentity(editorcamerapivot)
+        editorcamerapivot = $00
+    EndIf
+    If (editorskytexture <> $00) Then
+        freetexture(editorskytexture)
+        editorskytexture = $00
+    EndIf
+    If (editorgroundtexture <> $00) Then
+        freetexture(editorgroundtexture)
+        editorgroundtexture = $00
+    EndIf
+    If (editorground <> $00) Then
+        freeentity(editorground)
+        editorground = $00
+    EndIf
+    If (editorgroundbrush <> $00) Then
+        freebrush(editorgroundbrush)
+        editorgroundbrush = $00
+    EndIf
+    worlddelete()
+    powerupdeleteall()
+    powerupclear()
+    trackclear()
+    objectdeleteall()
+    objectclear()
+    alphaclear()
+    lightdeleteall()
+    lightclear()
+    emittersystemclear()
+    Return $00
+End Function
+
 Function editornew%()
     Local local0%
     Local local1%
@@ -705,5 +756,135 @@ Function editornew%()
         Flip($01)
     Until (fadecomplete = $02)
     editordelete()
+    Return $00
+End Function
+
+Function editorpoint%(arg0%, arg1#, arg2#, arg3#)
+    Local local0#
+    Local local1#
+    Local local2#
+    Local local3#
+    Local local4#
+    Local local5#
+    local0 = (entityx(arg0, $00) - arg1)
+    local1 = (entityy(arg0, $00) - arg2)
+    local2 = (entityz(arg0, $00) - arg3)
+    local3 = sqr(((local0 * local0) + (local2 * local2)))
+    local4 = atan2(local1, local3)
+    local5 = atan2(local0, (- local2))
+    rotateentity(arg0, local4, local5, entityroll(arg0, $00), $00)
+    Return $00
+End Function
+
+Function editorupdatecamera%()
+    Local local0#
+    Local local1#
+    Local local2#
+
+	Local cam_speed#
+	cam_speed = 10.0 * (zoom / 1220.0)
+	
+	Local cam_move_x#
+	Local cam_move_y#
+	cam_move_x = 0
+	cam_move_y = 0
+	
+	Local mouse_border# = 150
+	
+	If (KeyDown($CB)) cam_move_x = -1
+	If (KeyDown($CD)) cam_move_x =  1
+	If (KeyDown($D0)) cam_move_y =  1
+	If (KeyDown($C8)) cam_move_y = -1
+	
+	If (MouseX() < mouse_border) cam_move_x = cam_move_x - (1 - (MouseX() / mouse_border))
+	If (MouseY() < mouse_border) cam_move_y = cam_move_y - (1 - (MouseY() / mouse_border))
+	If (MouseX() > GraphicsWidth () - mouse_border - 1) cam_move_x = cam_move_x + ((MouseX() - GraphicsWidth () + mouse_border + 1) / mouse_border)
+	If (MouseY() > GraphicsHeight() - mouse_border - 1) cam_move_y = cam_move_y + ((MouseY() - GraphicsHeight() + mouse_border + 1) / mouse_border)
+	
+	TFormVector(cam_speed*cam_move_x, 0.0, -cam_speed*cam_move_y, editorcamerapivot, $00)
+	xpos = (xpos + TFormedX())
+	zpos = (zpos + TFormedZ())
+
+    If (0.0 > xpos) Then
+        xpos = 0.0
+    EndIf
+    If (0.0 > zpos) Then
+        zpos = 0.0
+    EndIf
+    If (1023.0 < xpos) Then
+        xpos = 1023.0
+    EndIf
+    If (1023.0 < zpos) Then
+        zpos = 1023.0
+    EndIf
+
+    local0 = ((xpos - entityx(editorcamerapivot, $00)) * 0.1)
+    local1 = ((((terrainheight(worldterrain, (Int (xpos / 4.0)), (Int (zpos / 4.0))) * 128.0) + -32.0) - entityy(editorcamerapivot, $00)) * 0.1)
+    local2 = ((zpos - entityz(editorcamerapivot, $00)) * 0.1)
+    translateentity(editorcamerapivot, local0, local1, local2, $00)
+    speedz = mousez()
+    If ((speedz - lastz) < $00) Then
+        zoom = (zoom + 10.0)
+        If (1220.0 < zoom) Then
+            zoom = 1220.0
+        EndIf
+        positionentity(editorcamera, 0.0, 0.0, (- zoom), $00)
+    ElseIf ((speedz - lastz) > $00) Then
+        zoom = (zoom - 10.0)
+        If (50.0 > zoom) Then
+            zoom = 50.0
+        EndIf
+        positionentity(editorcamera, 0.0, 0.0, (- zoom), $00)
+    EndIf
+    lastz = speedz
+    If ((mousedown($02) And (clickrot = $00)) <> 0) Then
+        clickrot = $01
+        clickx = mousex()
+        clicky = mousey()
+        movemouse(clickx, clicky)
+    EndIf
+    If ((mousedown($02) And (clickrot = $01)) <> 0) Then
+        rotx = (rotx + (Float (mouseyspeed() Sar $02)))
+        roty = (roty - (Float (mousexspeed() Sar $02)))
+        rotateentity(editorcamerapivot, rotx, roty, 0.0, $00)
+        movemouse(clickx, clicky)
+    EndIf
+    If (((mousedown($02) = $00) And (clickrot = $01)) <> 0) Then
+        clickrot = $00
+    EndIf
+    Return $00
+End Function
+
+Function editorupdateimages%()
+    Local local0.alphagadget
+    Local local1%
+    local0 = alphagethandle("trackgroundimage")
+    If (tracktexture <> $00) Then
+        local1 = GetBrushTexture(tracktexture, $00)
+        If (local1 <> $00) Then
+            EntityTexture(local0\e[$00], local1, $00, $00)
+        EndIf
+    EndIf
+    local0 = alphagethandle("trackwallimage")
+    If (trackwalltexture <> $00) Then
+        local1 = GetBrushTexture(trackwalltexture, $00)
+        If (local1 <> $00) Then
+            EntityTexture(local0\e[$00], local1, $00, $00)
+        EndIf
+    EndIf
+    local0 = alphagethandle("tracklightsimage")
+    If (tracklighttype = $FFFFFFFF) Then
+        EntityBlend(local0\e[$00], $00)
+    Else
+        If (editortracklighttexture <> $00) Then
+            FreeTexture(editortracklighttexture)
+            editortracklighttexture = $00
+        EndIf
+        editortracklighttexture = LoadTexture((("Gfx\light" + (Str tracklighttype)) + ".png"), $01)
+        If (editortracklighttexture <> $00) Then
+            EntityTexture(local0\e[$00], editortracklighttexture, $00, $00)
+            EntityBlend(local0\e[$00], $01)
+        EndIf
+    EndIf
     Return $00
 End Function
