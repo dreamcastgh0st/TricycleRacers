@@ -1364,6 +1364,7 @@ Function alphacreatesprite(parent,wid#=1,hei#=1)
 	ScaleMesh e,wid,hei,1
 Return e
 End Function
+
 Function alphagadgetaddto(a.alphagadget)
 
 ;ClearTextureFilters

@@ -6,208 +6,6 @@ Include "Data.bb"
 
 Include "Include/AlphaGUI.bb"
 
-Include "Components/bezier.bb"
-
-Dim gamepowerup.alphagadget(0)
-Dim gamesound%(0)
-Dim languagetext$(0, 0)
-Dim lightdirectx%(0)
-Dim objectmesh%(0)
-Dim objectpreview%(0)
-Dim objectsurface%(0)
-Dim objecttexture%(0)
-Dim obj%(0)
-Dim particlequadassigned%(0)
-Dim particlequad%(0)
-Dim playerbodytexture%(0)
-Dim playercharacterb%(0)
-Dim playercharacterg%(0)
-Dim playercharacterr%(0)
-Dim playercontrol%(0)
-Dim playerheadtexture%(0)
-Dim playerkey%(0, 0)
-Dim playertriketexture%(0)
-Dim powerupemittertype.emittertype(0)
-Dim powerupname$(0)
-Dim poweruptemplate%(0)
-Dim poweruptexturegui%(0)
-Dim poweruptexture%(0)
-Dim scancodename$(0)
-Dim startlightcube%(0)
-Dim startlight%(0)
-Dim tracklightpos#(0, 0)
-Dim tracklighttexture%(0)
-Dim tracklight%(0)
-Dim treeleaftexture%(0)
-Dim treetexture%(0)
-Dim weaponemittertype.emittertype(0)
-Dim weaponentity%(0)
-Dim weapontexture%(0)
-Dim worldambientcolor%(0, 0)
-Dim worldcyclelightalpha#(0)
-Dim worldheight#(0, 0)
-Dim worldlightcolor%(0, 0)
-
-Include "Functions/screenmodenew.bb"
-Include "Functions/languagenew.bb"
-Include "Functions/loadingscreen.bb"
-Include "Functions/menunew.bb"
-Include "Functions/editornew.bb"
-Include "Functions/gamenew.bb"
-Include "Functions/screenmodeload.bb"
-Include "Functions/menudelete.bb"
-Include "Functions/menuloadoptions.bb"
-Include "Functions/objectinit.bb"
-Include "Functions/worldnew.bb"
-Include "Functions/powerupinit.bb"
-Include "Functions/trackinit.bb"
-Include "Functions/weaponinit.bb"
-Include "Functions/emittersysteminit.bb"
-Include "Functions/menuscenenew.bb"
-Include "Functions/playerinit.bb"
-Include "Functions/playernew.bb"
-Include "Functions/playertrackposition.bb"
-Include "Functions/playerupdate.bb"
-Include "Functions/worldupdate.bb"
-Include "Functions/worldupdatesky.bb"
-Include "Functions/powerupupdate.bb"
-Include "Functions/weaponupdate.bb"
-Include "Functions/emitterupdate.bb"
-Include "Functions/emitterrender.bb"
-Include "Functions/menuupdatecustommaps.bb"
-Include "Functions/menuupdatemaps.bb"
-Include "Functions/menufindfollowplayer.bb"
-Include "Functions/playerfindkeyname.bb"
-Include "Functions/fadenew.bb"
-Include "Functions/languagefindtext.bb"
-Include "Functions/menusaveoptions.bb"
-Include "Functions/trackloadbezier.bb"
-Include "Functions/mapnew.bb"
-Include "Functions/menucustommapsprev.bb"
-Include "Functions/menucustommapsnext.bb"
-Include "Functions/gameracenew.bb"
-Include "Functions/menugetgamerace.bb"
-Include "Functions/gameracedelete.bb"
-Include "Functions/menuupdatemapsprev.bb"
-Include "Functions/menuupdatemapsnext.bb"
-Include "Functions/mapdelete.bb"
-Include "Functions/menuupdate.bb"
-Include "Functions/fadeupdate.bb"
-Include "Functions/editordelete.bb"
-Include "Functions/lightinit.bb"
-Include "Functions/trackresetnew.bb"
-Include "Functions/editorupdateimages.bb"
-Include "Functions/trackupdate.bb"
-Include "Functions/trackload.bb"
-Include "Functions/tracksave.bb"
-Include "Functions/menuupdatefile.bb"
-Include "Functions/trackloadtextures.bb"
-Include "Functions/editorupdatecamera.bb"
-Include "Functions/objectreposition.bb"
-Include "Functions/powerupreposition.bb"
-Include "Functions/objectselect.bb"
-Include "Functions/objectcanplace.bb"
-Include "Functions/objectnew.bb"
-Include "Functions/objectdelete.bb"
-Include "Functions/powerupselect.bb"
-Include "Functions/powerupnew.bb"
-Include "Functions/powerupdelete.bb"
-Include "Functions/gamedelete.bb"
-Include "Functions/playeraddcomputers.bb"
-Include "Functions/objectdeleteall.bb"
-Include "Functions/powerupdeleteall.bb"
-Include "Functions/weapondeleteall.bb"
-Include "Functions/worldfogupdate.bb"
-Include "Functions/playerreset.bb"
-Include "Functions/editorpoint.bb"
-Include "Functions/lightupdate.bb"
-Include "Functions/gameupdatescores.bb"
-Include "Functions/gameupdatescoreboards.bb"
-Include "Functions/gameupdate.bb"
-Include "Functions/worldmaketrans.bb"
-Include "Functions/winnernew.bb"
-Include "Functions/screenmodesave.bb"
-Include "Functions/objectclear.bb"
-Include "Functions/powerupclear.bb"
-Include "Functions/weaponclear.bb"
-Include "Functions/trackclear.bb"
-Include "Functions/worlddelete.bb"
-Include "Functions/playerclear.bb"
-Include "Functions/playerdeleteall.bb"
-Include "Functions/emittersystemclear.bb"
-Include "Functions/menuscenedelete.bb"
-Include "Functions/menudefaultoptions.bb"
-Include "Functions/treeinit.bb"
-Include "Functions/objectcreatepreview.bb"
-Include "Functions/treecluster.bb"
-Include "Functions/worldskybox.bb"
-Include "Functions/emittertypenew.bb"
-Include "Functions/playerrandomname.bb"
-Include "Functions/emitternew.bb"
-Include "Functions/trackfind.bb"
-Include "Functions/powerupcollide.bb"
-Include "Functions/powerupuse.bb"
-Include "Functions/playersort.bb"
-Include "Functions/weapondelete.bb"
-Include "Functions/bulletnew.bb"
-Include "Functions/bulletupdate.bb"
-Include "Functions/particlenew.bb"
-Include "Functions/emitterdelete.bb"
-Include "Functions/fadedelete.bb"
-Include "Functions/menuupdatecustommapsgadget.bb"
-Include "Functions/lightdeleteall.bb"
-Include "Functions/lightclear.bb"
-Include "Functions/trackdelete.bb"
-Include "Functions/tracknew.bb"
-Include "Functions/objectupdate.bb"
-Include "Functions/lightentity.bb"
-Include "Functions/objectaddto.bb"
-Include "Functions/powerupaddto.bb"
-Include "Functions/poweruprepositionshadow.bb"
-Include "Functions/treemove.bb"
-Include "Functions/treedelete.bb"
-Include "Functions/powerupcheckhit.bb"
-Include "Functions/winnerdelete.bb"
-Include "Functions/treeclear.bb"
-Include "Functions/emittertypedelete.bb"
-Include "Functions/bulletdeleteall.bb"
-Include "Functions/playerdelete.bb"
-Include "Functions/emitterdeleteall.bb"
-Include "Functions/treenew.bb"
-Include "Functions/treeclusterdelete.bb"
-Include "Functions/treeupdate.bb"
-Include "Functions/weaponnew.bb"
-Include "Functions/bulletdelete.bb"
-Include "Functions/lightdelete.bb"
-Include "Functions/lightnew.bb"
-Include "Functions/lightdirectxnew.bb"
-Include "Functions/treeclustersettype.bb"
-Include "Functions/treeclusterclear.bb"
-Include "Functions/treeclusterfind.bb"
-Include "Functions/treegenerate.bb"
-Include "Functions/treeclusterupdate.bb"
-Include "Functions/particledelete.bb"
-Include "Functions/particlestaticnew.bb"
-Include "Functions/treeaddverts.bb"
-Include "Functions/treeaddbranch.bb"
-
-Include "Types/bullet.bb"
-Include "Types/emitter.bb"
-Include "Types/emittertype.bb"
-Include "Types/gamerace.bb"
-Include "Types/light.bb"
-Include "Types/lightdirectx.bb"
-Include "Types/menucustommap.bb"
-Include "Types/obj.bb"
-Include "Types/particle.bb"
-Include "Types/player.bb"
-Include "Types/powerup.bb"
-Include "Types/trackpiece.bb"
-Include "Types/tree.bb"
-Include "Types/treecluster.bb"
-Include "Types/treeleaf.bb"
-Include "Types/weapon.bb"
-
 apptitle("Tricycle Racers CE", "")
 hidepointer()
 Dim playerkey%($01, $04)
@@ -359,11 +157,9 @@ scancodename($EB) = "My Computer"
 scancodename($EC) = "Mail"
 scancodename($ED) = "Media Select"
 Dim languagetext$($64, $01)
-fadecomplete = $01
-Dim gamepowerup.alphagadget($02)
+
 Dim startlightcube%($03)
 Dim startlight%($02)
-Dim gamesound%($0A)
 Dim poweruptemplate%($14)
 Dim poweruptexture%($14)
 Dim poweruptexturegui%($1E)
@@ -388,8 +184,7 @@ Dim objectmesh%($0A)
 Dim objectsurface%($0A)
 Dim objectpreview%($0A)
 Dim obj%($0A)
-Dim treetexture%($0A)
-Dim treeleaftexture%($0A)
+
 Dim tracklight%($09)
 Dim tracklightpos#($09, $03)
 Dim tracklighttexture%($09)
@@ -397,6 +192,127 @@ Dim particlequad%($00)
 Dim particlequadassigned%($00)
 Dim lightdirectx%($06)
 seedrnd(millisecs())
+
+Include "Components/bezier.bb"
+Include "Components/bullet.bb"
+Include "Components/editor.bb"
+Include "Components/emitter.bb"
+Include "Components/fade.bb"
+Include "Components/game.bb"
+Include "Components/tree.bb"
+
+fadecomplete = $01
+
+Include "Functions/screenmodenew.bb"
+Include "Functions/languagenew.bb"
+Include "Functions/loadingscreen.bb"
+Include "Functions/menunew.bb"
+Include "Functions/screenmodeload.bb"
+Include "Functions/menudelete.bb"
+Include "Functions/menuloadoptions.bb"
+Include "Functions/objectinit.bb"
+Include "Functions/worldnew.bb"
+Include "Functions/powerupinit.bb"
+Include "Functions/trackinit.bb"
+Include "Functions/weaponinit.bb"
+Include "Functions/menuscenenew.bb"
+Include "Functions/playerinit.bb"
+Include "Functions/playernew.bb"
+Include "Functions/playertrackposition.bb"
+Include "Functions/playerupdate.bb"
+Include "Functions/worldupdate.bb"
+Include "Functions/worldupdatesky.bb"
+Include "Functions/powerupupdate.bb"
+Include "Functions/weaponupdate.bb"
+Include "Functions/menuupdatecustommaps.bb"
+Include "Functions/menuupdatemaps.bb"
+Include "Functions/menufindfollowplayer.bb"
+Include "Functions/playerfindkeyname.bb"
+Include "Functions/languagefindtext.bb"
+Include "Functions/menusaveoptions.bb"
+Include "Functions/trackloadbezier.bb"
+Include "Functions/mapnew.bb"
+Include "Functions/menucustommapsprev.bb"
+Include "Functions/menucustommapsnext.bb"
+Include "Functions/menugetgamerace.bb"
+Include "Functions/menuupdatemapsprev.bb"
+Include "Functions/menuupdatemapsnext.bb"
+Include "Functions/mapdelete.bb"
+Include "Functions/menuupdate.bb"
+Include "Functions/lightinit.bb"
+Include "Functions/trackresetnew.bb"
+Include "Functions/trackupdate.bb"
+Include "Functions/trackload.bb"
+Include "Functions/tracksave.bb"
+Include "Functions/menuupdatefile.bb"
+Include "Functions/trackloadtextures.bb"
+Include "Functions/objectreposition.bb"
+Include "Functions/powerupreposition.bb"
+Include "Functions/objectselect.bb"
+Include "Functions/objectcanplace.bb"
+Include "Functions/objectnew.bb"
+Include "Functions/objectdelete.bb"
+Include "Functions/powerupselect.bb"
+Include "Functions/powerupnew.bb"
+Include "Functions/powerupdelete.bb"
+Include "Functions/playeraddcomputers.bb"
+Include "Functions/objectdeleteall.bb"
+Include "Functions/powerupdeleteall.bb"
+Include "Functions/weapondeleteall.bb"
+Include "Functions/worldfogupdate.bb"
+Include "Functions/playerreset.bb"
+Include "Functions/lightupdate.bb"
+Include "Functions/worldmaketrans.bb"
+Include "Functions/winnernew.bb"
+Include "Functions/screenmodesave.bb"
+Include "Functions/objectclear.bb"
+Include "Functions/powerupclear.bb"
+Include "Functions/weaponclear.bb"
+Include "Functions/trackclear.bb"
+Include "Functions/worlddelete.bb"
+Include "Functions/playerclear.bb"
+Include "Functions/playerdeleteall.bb"
+Include "Functions/menuscenedelete.bb"
+Include "Functions/menudefaultoptions.bb"
+Include "Functions/objectcreatepreview.bb"
+Include "Functions/worldskybox.bb"
+Include "Functions/playerrandomname.bb"
+Include "Functions/trackfind.bb"
+Include "Functions/powerupcollide.bb"
+Include "Functions/powerupuse.bb"
+Include "Functions/playersort.bb"
+Include "Functions/weapondelete.bb"
+Include "Functions/particlenew.bb"
+Include "Functions/menuupdatecustommapsgadget.bb"
+Include "Functions/lightdeleteall.bb"
+Include "Functions/lightclear.bb"
+Include "Functions/trackdelete.bb"
+Include "Functions/tracknew.bb"
+Include "Functions/objectupdate.bb"
+Include "Functions/lightentity.bb"
+Include "Functions/objectaddto.bb"
+Include "Functions/powerupaddto.bb"
+Include "Functions/poweruprepositionshadow.bb"
+Include "Functions/powerupcheckhit.bb"
+Include "Functions/winnerdelete.bb"
+Include "Functions/playerdelete.bb"
+Include "Functions/weaponnew.bb"
+Include "Functions/lightdelete.bb"
+Include "Functions/lightnew.bb"
+Include "Functions/lightdirectxnew.bb"
+Include "Functions/particledelete.bb"
+Include "Functions/particlestaticnew.bb"
+
+Include "Types/light.bb"
+Include "Types/lightdirectx.bb"
+Include "Types/menucustommap.bb"
+Include "Types/obj.bb"
+Include "Types/particle.bb"
+Include "Types/player.bb"
+Include "Types/powerup.bb"
+Include "Types/trackpiece.bb"
+Include "Types/weapon.bb"
+
 ; TODO: framerate config and proper delta time
 gamefps = $32
 screenmodenew()
